@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoSage - AI Vehicle Expert</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Markdown Parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        dark: '#111827',
+                        card: '#1F2937',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0F172A;
+            color: #E2E8F0;
+        }
+
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #60A5FA, #34D399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .prose h1,
+        .prose h2,
+        .prose h3 {
+            color: #F8FAFC;
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+            font-weight: 600;
+        }
+
+        .prose p {
+            margin-bottom: 1em;
+            line-height: 1.7;
+        }
+
+        .prose ul {
+            list-style-type: disc;
+            padding-left: 1.5em;
+            margin-bottom: 1em;
+        }
+
+        .prose strong {
+            color: #60A5FA;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-down {
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center py-10 px-4">
+
+    <!-- Header -->
+    <header class="text-center mb-10 animate-fade-in-down">
+        <h1 class="text-5xl font-bold mb-2 tracking-tight">Auto<span class="gradient-text">Sage</span></h1>
+        <p class="text-slate-400 text-lg">Your Intelligent Application for Vehicle Insights</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-4xl glass rounded-2xl shadow-2xl overflow-hidden">
+
+        <!-- Tabs -->
+        <div class="flex border-b border-slate-700 bg-slate-900/50">
+            <button onclick="switchTab('info')" id="tab-info"
+                class="flex-1 py-4 text-center font-medium transition-colors hover:bg-slate-800 focus:outline-none border-b-2 border-transparent text-slate-400">
+                🔍 Vehicle Info
+            </button>
+            <button onclick="switchTab('compare')" id="tab-compare"
+                class="flex-1 py-4 text-center font-medium transition-colors hover:bg-slate-800 focus:outline-none border-b-2 border-transparent text-slate-400">
+                Vs Comparison
+            </button>
+            <button onclick="switchTab('maintenance')" id="tab-maintenance"
+                class="flex-1 py-4 text-center font-medium transition-colors hover:bg-slate-800 focus:outline-none border-b-2 border-transparent text-slate-400">
+                🔧 Maintenance
+            </button>
+        </div>
+
+        <!-- Content Sections -->
+        <div class="p-8">
+
+            <!-- Info Section -->
+            <div id="content-info" class="tab-content hidden">
+                <form action="/info" method="POST" class="space-y-4">
+                    <div>
+                        <label class="block text-slate-300 mb-2 font-medium">Search for a Vehicle</label>
+                        <input type="text" name="vehicle_name" placeholder="e.g., Tesla Model 3, Ford F-150..." required
+                            class="w-full bg-slate-800/50 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors text-white placeholder-slate-500">
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg shadow-lg transition-all transform hover:scale-[1.02]">
+                        Get Details
+                    </button>
+                </form>
+            </div>
+
+            <!-- Comparison Section -->
+            <div id="content-compare" class="tab-content hidden">
+                <form action="/compare" method="POST" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-slate-300 mb-2 font-medium">Vehicle 1</label>
+                            <input type="text" name="vehicle1" placeholder="e.g., Honda Civic" required
+                                class="w-full bg-slate-800/50 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-green-500 transition-colors text-white placeholder-slate-500">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-2 font-medium">Vehicle 2</label>
+                            <input type="text" name="vehicle2" placeholder="e.g., Toyota Corolla" required
+                                class="w-full bg-slate-800/50 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-green-500 transition-colors text-white placeholder-slate-500">
+                        </div>
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-3 rounded-lg shadow-lg transition-all transform hover:scale-[1.02]">
+                        Compare Vehicles
+                    </button>
+                </form>
+            </div>
+
+            <!-- Maintenance Section -->
+            <div id="content-maintenance" class="tab-content hidden">
+                <form action="/maintenance" method="POST" class="space-y-4">
+                    <div>
+                        <label class="block text-slate-300 mb-2 font-medium">Vehicle Type or Model</label>
+                        <select name="vehicle_type" required
+                            class="w-full bg-slate-800/50 border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-purple-500 transition-colors text-white">
+                            <option value="" disabled selected>Select a vehicle type...</option>
+                            <option value="Sedan">Sedan</option>
+                            <option value="SUV">SUV</option>
+                            <option value="Electric Vehicle">Electric Vehicle</option>
+                            <option value="Motorcycle">Motorcycle</option>
+                            <option value="Truck">Truck</option>
+                            <option value="Hybrid Car">Hybrid Car</option>
+                        </select>
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 rounded-lg shadow-lg transition-all transform hover:scale-[1.02]">
+                        Get Maintenance Tips
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Results Section -->
+    {% if response %}
+    <section class="w-full max-w-4xl mt-8 glass rounded-2xl shadow-2xl p-8 animate-fade-in-up">
+        <h2 class="text-2xl font-bold mb-6 text-slate-200 border-b border-slate-700 pb-2 flex items-center">
+            <span class="bg-slate-800 p-2 rounded-lg mr-3">🤖</span> Analysis Result
+        </h2>
+        <div id="markdown-result" class="prose max-w-none text-slate-300">
+            <!-- Content will be rendered here by JS -->
+            {{ response }}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Footer -->
+    <footer class="mt-12 text-slate-500 text-sm">
+        <p>&copy; 2026 AutoSage. Powered by Google Gemini.</p>
+    </footer>
+
+    <script>
+        // Tab Switching Logic
+        function switchTab(tabName) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+
+            // Show selected content
+            document.getElementById('content-' + tabName).classList.remove('hidden');
+
+            // Reset tabs styling
+            document.querySelectorAll('[id^="tab-"]').forEach(el => {
+                el.classList.remove('border-blue-500', 'text-white', 'bg-slate-800');
+                el.classList.add('border-transparent', 'text-slate-400');
+            });
+
+            // Highlight active tab
+            const activeTab = document.getElementById('tab-' + tabName);
+            activeTab.classList.remove('border-transparent', 'text-slate-400');
+
+            // Set specific colors per tab for better UX
+            if (tabName === 'info') activeTab.classList.add('border-blue-500', 'text-white', 'bg-slate-800');
+            if (tabName === 'compare') activeTab.classList.add('border-green-500', 'text-white', 'bg-slate-800');
+            if (tabName === 'maintenance') activeTab.classList.add('border-purple-500', 'text-white', 'bg-slate-800');
+
+            // Store active tab in localStorage
+            localStorage.setItem('activeTab', tabName);
+        }
+
+        // Initialize Tab from Server (jinja active_tab) or localStorage or default
+        document.addEventListener('DOMContentLoaded', () => {
+            const serverActiveTab = "{{ active_tab if active_tab else '' }}";
+            const initialTab = serverActiveTab || localStorage.getItem('activeTab') || 'info';
+            switchTab(initialTab);
+
+            // Render Markdown if response exists
+            const rawResponse = document.getElementById('markdown-result');
+            if (rawResponse) {
+                const markdownText = rawResponse.innerText; // Get the raw text
+                rawResponse.innerHTML = marked.parse(markdownText); // Parse and set HTML
+            }
+        });
+    </script>
+</body>
+
+</html>
